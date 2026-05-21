@@ -1,0 +1,709 @@
+/* ============================================================
+   CropSathi — app.css
+   Custom styles for the agricultural dashboard.
+   Works alongside TailwindCSS (compiled via Vite).
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600&display=swap');
+@import "./crops.css";
+@import "./auth.css"; /* ADD THIS LINE */
+@import "./weather.css"; /* ADD THIS LINE */
+@import "./schemes.css"; /* ADD THIS LINE */
+@import "./mandi.css"; /* ADD THIS LINE */
+
+
+@import "tailwindcss";
+
+
+
+/* ───────────────────────────────────────────
+   1. CSS Variables / Design Tokens
+─────────────────────────────────────────── */
+:root {
+    --bg:           #F3F4F6;
+    --sidebar-bg:   #1F1F1F;
+    --sidebar-w:    76px;
+    --right-w:      280px;
+
+    --card-blue:    #DDEEF0;
+    --card-yellow:  #E9EDC9;
+    --card-green:   #DDEFD9;
+
+    --accent:       #8BC34A;
+    --text:         #1E1E1E;
+    --muted:        #6B7280;
+
+    --radius-card:  22px;
+    --radius-sm:    12px;
+
+    --shadow-card:  0 4px 24px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.04);
+    --shadow-lift:  0 12px 40px rgba(0,0,0,0.13), 0 2px 8px rgba(0,0,0,0.06);
+
+    --transition:   0.28s cubic-bezier(.4,0,.2,1);
+
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* ───────────────────────────────────────────
+   2. Base Reset & Body
+─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.cropsathi-body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* ───────────────────────────────────────────
+   3. Scrollbar Styling
+─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+/* ───────────────────────────────────────────
+   4. App Shell (three-column layout)
+─────────────────────────────────────────── */
+.app-shell {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* ───────────────────────────────────────────
+   5. Sidebar
+─────────────────────────────────────────── */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    background: var(--sidebar-bg);
+    border-radius: 0 24px 24px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 0 28px;
+    z-index: 100;
+    box-shadow: 4px 0 32px rgba(0,0,0,0.18);
+}
+
+/* Logo */
+.sidebar-logo {
+    margin-bottom: 40px;
+}
+
+.logo-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(139,195,74,0.35);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.logo-mark:hover {
+    transform: scale(1.08) rotate(-3deg);
+    box-shadow: 0 6px 22px rgba(139,195,74,0.55);
+}
+
+.logo-mark svg { width: 100%; height: 100%; display: block; }
+
+/* Nav list */
+.sidebar-nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+    width: 100%;
+}
+
+.nav-item-wrap { width: 100%; display: flex; justify-content: center; }
+
+/* Individual nav item */
+.nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    color: #6B7280;
+    text-decoration: none;
+    transition: color var(--transition), background var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.nav-item:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.08);
+    transform: scale(1.1);
+    box-shadow: 0 0 18px rgba(139,195,74,0.25);
+}
+
+.nav-item--active {
+    color: #fff;
+    background: rgba(139,195,74,0.15);
+}
+
+/* Active glow ring */
+.nav-active-ring {
+    position: absolute;
+    inset: -4px;
+    border-radius: 18px;
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 14px rgba(139,195,74,0.6), 0 0 4px rgba(139,195,74,0.4);
+    animation: ring-pulse 2.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes ring-pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 14px rgba(139,195,74,0.6), 0 0 4px rgba(139,195,74,0.4); }
+    50%       { opacity: 0.6; box-shadow: 0 0 22px rgba(139,195,74,0.85), 0 0 8px rgba(139,195,74,0.5); }
+}
+
+/* Nav icon */
+.nav-icon svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+/* Sidebar bottom */
+.sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+/* ───────────────────────────────────────────
+   6. Main Area
+─────────────────────────────────────────── */
+/* ADD THIS NEW CSS RULE */
+.main-content-wrapper {
+    margin-left: var(--sidebar-w); /* 76px from your :root */
+    width: calc(100% - var(--sidebar-w));
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    position: relative; /* Essential for your cloud animations to stay inside the content */
+}
+/* ───────────────────────────────────────────
+   7. Topbar
+─────────────────────────────────────────── */
+.topbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 32px 0 24px;
+    gap: 20px;
+}
+
+.topbar-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+.topbar-subtitle {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-top: 6px;
+    font-weight: 400;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    padding-top: 4px;
+}
+
+/* Glass pill container for search + notif */
+.topbar-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.8);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    color: var(--muted);
+    cursor: pointer;
+    transition: background var(--transition), box-shadow var(--transition), color var(--transition), transform var(--transition);
+}
+
+.topbar-icon-btn svg { width: 18px; height: 18px; }
+
+.topbar-icon-btn:hover {
+    background: rgba(255,255,255,0.9);
+    color: var(--text);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.topbar-notif { position: relative; }
+.notif-dot {
+    position: absolute;
+    top: 10px; right: 10px;
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+}
+
+.topbar-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(139,195,74,0.45);
+    box-shadow: 0 0 0 3px rgba(139,195,74,0.12), 0 2px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition);
+    background: none;
+    padding: 0;
+}
+
+.topbar-avatar:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 0 4px rgba(139,195,74,0.25), 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.topbar-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ───────────────────────────────────────────
+   8. Page Content
+─────────────────────────────────────────── */
+.page-content {
+    flex: 1;
+    padding: 2rem 3rem;
+}
+
+/* ───────────────────────────────────────────
+   9. Stats Cards Row
+─────────────────────────────────────────── */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+/* ── Stat Card Base ── */
+.stat-card {
+    position: relative;
+    border-radius: var(--radius-card);
+    padding: 22px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition), box-shadow var(--transition);
+    overflow: hidden;
+    cursor: default;
+
+    /* Glassmorphism */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.7);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255,255,255,0.5) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px) scale(1.015);
+    box-shadow: var(--shadow-lift);
+}
+
+/* Card color variants */
+.card-blue   { background: var(--card-blue); }
+.card-yellow { background: var(--card-yellow); }
+.card-green  { background: var(--card-green); }
+
+/* Icon area */
+.stat-card__icon { display: flex; align-items: center; }
+.stat-icon-main { width: 26px; height: 26px; color: rgba(30,30,30,0.5); }
+/* Hide the duplicate SVG we accidentally added */
+.stat-card__icon svg:first-child:not(.stat-icon-main) { display: none; }
+
+/* Metric */
+.stat-card__metric {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+}
+
+.stat-value {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2.4rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--text);
+    letter-spacing: -0.02em;
+}
+
+.stat-unit {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+/* Badge */
+.stat-badge {
+    position: absolute;
+    bottom: 20px;
+    right: 18px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 99px;
+    letter-spacing: 0.02em;
+    border: 1.5px solid rgba(0,0,0,0.1);
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(6px);
+    transition: background var(--transition);
+}
+
+.badge-good { color: #3a7d44; }
+.badge-high { color: #b45309; }
+.badge-low  { color: #374151; }
+
+/* ───────────────────────────────────────────
+   10. Field Map Section
+─────────────────────────────────────────── */
+
+.field-section__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.field-section__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.01em;
+}
+
+.field-section__sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.ready-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text);
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.85);
+    border-radius: 99px;
+    padding: 8px 18px;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.ready-btn:hover {
+    background: rgba(255,255,255,0.9);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* Map wrapper */
+.field-map-wrap {
+    position: relative;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition), box-shadow var(--transition);
+    cursor: pointer;
+}
+
+.field-map-wrap:hover {
+    box-shadow: var(--shadow-lift);
+}
+
+.field-map-img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+    border-radius: var(--radius-card);
+    transition: transform 0.5s ease;
+}
+
+.field-map-wrap:hover .field-map-img {
+    transform: scale(1.03);
+}
+
+/* Floating dots on map */
+.field-dot {
+    position: absolute;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.field-dot span {
+    display: block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #3a7d44;
+    border: 2px solid rgba(255,255,255,0.85);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    animation: dot-float 2.4s ease-in-out infinite;
+}
+
+.field-dot span:nth-child(2) { animation-delay: 0.3s; }
+.field-dot span:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes dot-float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-4px); }
+}
+
+
+/* ── Wheat Illustration ── */
+.wheat-illustration-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 240px;
+}
+
+.wheat-blob {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%;
+    background: linear-gradient(135deg, #DDEEF0 30%, #E9EDC9 100%);
+    box-shadow: 0 8px 32px rgba(139,195,74,0.12);
+    animation: blob-drift 6s ease-in-out infinite;
+}
+
+@keyframes blob-drift {
+    0%, 100% { border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%; transform: scale(1); }
+    50%       { border-radius: 40% 60% 45% 55% / 55% 45% 60% 40%; transform: scale(1.04); }
+}
+
+.wheat-img {
+    position: relative;
+    z-index: 1;
+    width: 130px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.12));
+}
+
+/* Floating animation on wheat image */
+.floating {
+    animation: float-wheat 4s ease-in-out infinite;
+}
+
+@keyframes float-wheat {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50%       { transform: translateY(-12px) rotate(1deg); }
+}
+
+/* ── Nutrient Circles ── */
+.nutrient-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+}
+
+.nutrient-circle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.nutrient-svg {
+    width: 62px;
+    height: 62px;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.07));
+    transition: transform var(--transition);
+}
+
+.nutrient-svg:hover { transform: scale(1.08); }
+
+.nutrient-pct-text {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+}
+
+.nutrient-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-align: center;
+}
+
+/* ── Wheat Info ── */
+.wheat-info { padding: 0 4px; }
+
+.wheat-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+}
+
+.wheat-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 400;
+}
+
+/* ───────────────────────────────────────────
+   12. Parallax / Tilt helper
+─────────────────────────────────────────── */
+.tilt-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* ───────────────────────────────────────────
+   13. Glassmorphism utility
+─────────────────────────────────────────── */
+.glass {
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.75);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+
+/* ───────────────────────────────────────────
+   14. Responsive — Tablet (≤1024px)
+─────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .app-shell {
+        grid-template-columns: var(--sidebar-w) 1fr;
+        grid-template-rows: auto 1fr;
+    }
+
+    .right-panel {
+        grid-column: 2;
+        padding: 0 20px 32px 28px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .wheat-illustration-wrap { width: 100%; height: 180px; }
+    .nutrient-row { flex: 1; }
+    .wheat-info { flex: 1; min-width: 200px; }
+}
+
+/* ───────────────────────────────────────────
+   15. Responsive — Mobile (≤768px)
+─────────────────────────────────────────── */
+@media (max-width: 768px) {
+    :root {
+        --sidebar-w: 0px;
+    }
+
+    .app-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: none; /* collapse — swap with mobile drawer in production */
+    }
+
+    .main-area {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .topbar { flex-direction: column; gap: 12px; padding: 20px 0 16px; }
+
+    .stats-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .stat-value { font-size: 2rem; }
+
+    .field-map-img { height: 220px; }
+
+    .right-panel {
+        grid-column: 1;
+        padding: 0 16px 24px;
+    }
+
+    .nutrient-row { justify-content: flex-start; }
+}
+
+/*aut - css*/
+
+[x-cloak] { display: none !important; }
+
+/* Custom Glassmorphism Utility */
+.glass {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Base style for inputs to remove default borders and style focus 
+input:not([type="checkbox"]):not([type="radio"]) {
+    @apply w-full rounded-xl border border-cg-gray/20 bg-white/50 px-4 py-3 text-cg-charcoal shadow-inner focus:border-cg-sage focus:ring-cg-sage transition duration-150;
+}
+
+/* Custom checkbox styling for Olive color 
+input[type="checkbox"] {
+    @apply rounded text-cg-olive focus:ring-cg-olive border-cg-gray/30 transition;
+}*/
+

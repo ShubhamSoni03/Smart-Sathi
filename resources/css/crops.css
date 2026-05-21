@@ -1,0 +1,159 @@
+/* ============================================================
+   CropGuidance — crops.css (Production-Ready)
+   ============================================================ */
+
+/* 1. Global Typography & Colors */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@500;600;700&display=swap');
+
+:root {
+    --primary-olive: #556B2F;
+    --accent-green: #7A9B57;
+    --bg-wheat: #F6F3EB;
+    --card-white: rgba(255, 255, 255, 0.72);
+    --text-dark: #2E2A25;
+    --text-muted: #7A746B;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--bg-wheat);
+    color: var(--text-dark);
+}
+
+.font-outfit {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* 2. Advanced Glassmorphism */
+.glass-card, .stat-card, .crop-card, .nutrient-card {
+    background: var(--card-white);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 28px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-btn {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 14px;
+    transition: all 0.2s ease;
+}
+
+.glass-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* 3. Stat Card Special Effects */
+.stat-card {
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card-green-glow::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(122, 155, 87, 0.15) 0%, transparent 70%);
+}
+
+.stat-card-blue-glow::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.15) 0%, transparent 70%);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+/* 4. Crop Card Layout & Hover */
+.crop-card {
+    padding: 1rem;
+    cursor: pointer;
+}
+
+.card-image {
+    transition: transform 0.5s ease;
+}
+
+.crop-card:hover .card-image {
+    transform: scale(1.08);
+}
+
+.active-crop-card {
+    border: 1px solid rgba(85, 107, 47, 0.2);
+    background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(246, 243, 235, 0.4) 100%);
+}
+
+/* 5. Soil Nutrients & Circular Progress */
+.nutrient-card {
+    padding: 1.5rem;
+}
+
+.progress-ring {
+    transition: stroke-dasharray 1s ease-in-out;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+@keyframes dash-grow {
+    from { stroke-dasharray: 0, 100; }
+}
+
+.progress-ring {
+    animation: dash-grow 1.5s ease-out forwards;
+}
+
+/* 6. Timeline Styles */
+.pulse-glow {
+    box-shadow: 0 0 0 0 rgba(85, 107, 47, 0.4);
+    animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(85, 107, 47, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(85, 107, 47, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(85, 107, 47, 0); }
+}
+
+/* 7. Utility & Overrides */
+.hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(46, 42, 37, 0.3);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-wheat);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #D9D2C5;
+    border-radius: 10px;
+    border: 2px solid var(--bg-wheat);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
