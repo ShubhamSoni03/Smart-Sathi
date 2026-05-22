@@ -95,9 +95,6 @@ Route::middleware('auth')->group(function () {
     Route::view('/notifications', 'dashboard.notifications.index')
         ->name('notifications');
 
-    Route::view('/estimator', 'dashboard.estimator.index')
-        ->name('estimator.index');
-
     /*
     |--------------------------------------------------------------------------
     | Mandi

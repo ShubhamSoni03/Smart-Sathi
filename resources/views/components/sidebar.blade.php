@@ -63,20 +63,6 @@
                 </li>
 
                 <li class="nav-item-wrapper">
-                    <a href="{{ route('estimator.index') }}" 
-                       class="nav-item {{ request()->routeIs('estimator.*') ? 'active' : '' }}"
-                       data-nav="estimator">
-                        <span class="nav-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-                            </svg>
-                        </span>
-                        <span class="nav-label">Crop Estimator</span>
-                        <span class="nav-indicator"></span>
-                    </a>
-                </li>
-
-                <li class="nav-item-wrapper">
                     <a href="{{ route('mandi.index') }}" 
                        class="nav-item {{ request()->routeIs('mandi') ? 'active' : '' }}"
                        data-nav="market">
